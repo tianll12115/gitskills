@@ -1,0 +1,17 @@
+name: oidc-legacy-diag
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe OIDC + STS via plugin
+        uses: openlibing/code-metrics-action@v1.1.0
